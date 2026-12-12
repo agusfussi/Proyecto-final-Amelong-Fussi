@@ -28,15 +28,16 @@ export class BarManager {
   async ngOnInit(): Promise<void> {
     if (this.id != undefined) {
       this.categoryService.getCategoriesByUserId(this.id)
-      const user = await this.usersService.getUserById(this.id)
+      const user = await this.usersService.getMyAccount()
+      if (!user) return;
     this.editUserForm()?.setValue({
       restaurantName: user.restaurantName,
       firstName: user.firstName,
       lastName: user.lastName,
       address: user.address,
       phoneNumber: user.phoneNumber,
-      password: user.password,
-      password2: user.password,
+      password: '',
+      password2: '',
     })
     }
   }
@@ -59,7 +60,10 @@ export class BarManager {
       password: form.value.password,
       phoneNumber: form.value.phoneNumber
     }
-    await this.usersService.editUser(userData)
+    const res = await this.usersService.editUser(userData)
+    if (!res) {
+      Swal.fire("No se pudieron guardar los cambios. Puede que ese nombre de restaurante ya exista.");
+    }
   }
   }
 

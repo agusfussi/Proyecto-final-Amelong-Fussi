@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { CategoriesType, NewCategoryType } from '../interfaces/categories-types';
 import { AuthService } from './auth-service';
+import { API_URL } from '../api-url';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ export class CategoryService {
 
 ///////////////////////////////////////////////
   async getCategoriesByUserId(id: number) {
-    const res = await fetch(`https://w370351.ferozo.com/api/users/${id}/categories`,
+    const res = await fetch(`${API_URL}/users/${id}/categories`,
       {
         headers: {
           Authorization: "Bearer " + this.authService.token,
@@ -24,7 +25,7 @@ export class CategoryService {
   }
 ///////////////////////////////////////////////
   async createCategory(categoryData: NewCategoryType) {
-    const res = await fetch('https://w370351.ferozo.com/api/categories',
+    const res = await fetch(`${API_URL}/categories`,
       {
         method: "POST",
         headers: {
@@ -47,7 +48,7 @@ export class CategoryService {
   }
 ////////////////////////////////////////////
   async deleteCategory(id: number) {
-    const res = await fetch(`https://w370351.ferozo.com/api/categories/${id}`, {
+    const res = await fetch(`${API_URL}/categories/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: "Bearer " + this.authService.token,
@@ -59,7 +60,7 @@ export class CategoryService {
   }
   //////////////////////////////////////
   async editCategory(categoryData: CategoriesType) {
-    const res = await fetch(`https://w370351.ferozo.com/api/categories/${categoryData.id}`, {
+    const res = await fetch(`${API_URL}/categories/${categoryData.id}`, {
       method: "PUT",
       headers: { 
         Authorization: "Bearer " + this.authService.token,

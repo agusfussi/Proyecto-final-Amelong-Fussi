@@ -18,7 +18,7 @@ usersService = inject(UsersService)
 userName = signal<string|undefined>(undefined)
 
 async ngOnInit(): Promise<void> {
-  const user: UserType | undefined = await this.usersService.getUserById(this.authService.id);
+  const user: UserType | undefined = await this.usersService.getMyAccount();
   if (user && user.firstName && user.lastName) {
     this.userName.set(`${user.firstName} ${user.lastName}`);
   }

@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { AuthService } from './auth-service';
 import { NewProductType, ProductType, setDiscountType } from '../interfaces/products-types';
+import { API_URL } from '../api-url';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class ProductService {
   productos: Record<number,ProductType[]> = {};
 
   async getProductsByUserId(userId: number) {
-    const res = await fetch(`https://w370351.ferozo.com/api/users/${userId}/products`,
+    const res = await fetch(`${API_URL}/users/${userId}/products`,
       {
         headers: {
           Authorization: "Bearer " + this.authService.token,
@@ -23,7 +24,7 @@ export class ProductService {
   }
 ////////////////////////////////////////////
   async getProductsLoggedRestaurant(){
-    const res = await fetch('https://w370351.ferozo.com/api/products/me',
+    const res = await fetch(`${API_URL}/products/me`,
       {
         headers: {
           Authorization: "Bearer " + this.authService.token,
@@ -35,7 +36,7 @@ export class ProductService {
   }
 ////////////////////////////////////////////
   async getProductById(productId: number){
-    const res = await fetch(`https://w370351.ferozo.com/api/products/${productId}`,
+    const res = await fetch(`${API_URL}/products/${productId}`,
       {
         headers: {
           Authorization: "Bearer " + this.authService.token,
@@ -46,7 +47,7 @@ export class ProductService {
   }
 ////////////////////////////////////////////
   async createProduct(productData: NewProductType) {
-    const res = await fetch('https://w370351.ferozo.com/api/products',
+    const res = await fetch(`${API_URL}/products`,
       {
         method: "POST",
         headers: {
@@ -69,7 +70,7 @@ export class ProductService {
   }
 ////////////////////////////////////////////
   async editProduct({ id, ...productData }: ProductType) {
-    const res = await fetch(`https://w370351.ferozo.com/api/products/${id}`,
+    const res = await fetch(`${API_URL}/products/${id}`,
       {
         method: "PUT",
         headers: {
@@ -90,7 +91,7 @@ export class ProductService {
   }
 ////////////////////////////////////////////
   async deleteProduct(id: number) {
-    const res = await fetch(`https://w370351.ferozo.com/api/products/${id}`, {
+    const res = await fetch(`${API_URL}/products/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: "Bearer " + this.authService.token,
@@ -102,7 +103,7 @@ export class ProductService {
   }
 ////////////////////////////////////////////
   async setHappyHour(id: number) {
-    const res = await fetch(`https://w370351.ferozo.com/api/products/${id}/happyHour`,
+    const res = await fetch(`${API_URL}/products/${id}/happyHour`,
       {
         method: "PUT",
         headers: {
@@ -121,10 +122,11 @@ export class ProductService {
   }
 ////////////////////////////////////////////
   async setDiscount(id: number, discountData: setDiscountType) {
-    const res = await fetch(`https://w370351.ferozo.com/api/products/${id}/discount`,
+    const res = await fetch(`${API_URL}/products/${id}/discount`,
       {
         method: "POST",
         headers: {
+          'Content-Type': 'application/json',
           Authorization: "Bearer " + this.authService.token,
         },
         body: JSON.stringify(discountData)

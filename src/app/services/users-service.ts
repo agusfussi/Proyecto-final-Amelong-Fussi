@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { NewUserType, UserType } from '../interfaces/user-type';
 import { AuthService } from './auth-service';
+import { API_URL } from '../api-url';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ export class UsersService {
   restaurants: UserType[] = []
   //////////////////////////// Register
   async register(registerData: NewUserType) {
-    return await fetch("https://w370351.ferozo.com/api/users", {
+    return await fetch(`${API_URL}/users/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(registerData)
@@ -18,7 +19,7 @@ export class UsersService {
   }
   ////////////////////////// Obtener usuarios por id
   async getUserById(id: number | undefined) {
-    const res = await fetch(`https://w370351.ferozo.com/api/users/${id}`, {
+    const res = await fetch(`${API_URL}/users/${id}`, {
       headers: {
         Authorization: "Bearer " + this.authService.token,
       }
@@ -26,9 +27,29 @@ export class UsersService {
     const user = await res.json()
     return user
   }
+  ////////////////////////// Obtener los datos completos de mi cuenta
+  async getMyAccount(): Promise<UserType | undefined> {
+    const res = await fetch(`${API_URL}/users/me`, {
+      headers: {
+        Authorization: "Bearer " + this.authService.token,
+      }
+    });
+    // El token venció o la cuenta ya no existe
+    if (res.status === 401 || res.status === 404) {
+      this.authService.logout();
+      return undefined;
+    }
+    return await res.json();
+  }
+  ////////////////////////// Sumar una visita a la carta
+  async registerVisit(id: number) {
+    await fetch(`${API_URL}/users/${id}/visits`, {
+      method: "POST",
+    });
+  }
   /////////////////////// obtener restaurentes(usuarios)
   async getUsers() {
-    const res = await fetch(`https://w370351.ferozo.com/api/users`, {
+    const res = await fetch(`${API_URL}/users`, {
       headers: {
         Authorization: "Bearer " + this.authService.token,
       }
@@ -39,7 +60,7 @@ export class UsersService {
   }
   /////////////////// editar usuario
   async editUser(userData: UserType) {
-    const res = await fetch(`https://w370351.ferozo.com/api/users/${userData.id}`, {
+    const res = await fetch(`${API_URL}/users/me`, {
       method: "PUT",
       headers: { 
         "Content-Type": "application/json" ,
@@ -47,6 +68,7 @@ export class UsersService {
       },
       body: JSON.stringify(userData),
     });
+    if (!res.ok) return false;
     this.restaurants = this.restaurants.map(restaurant => {
       if (restaurant.id === userData.id) {
         return userData;
@@ -57,7 +79,7 @@ export class UsersService {
   }
   ////////////////////////////////////////////
   async deleteUser(id: number) {
-    const res = await fetch(`https://w370351.ferozo.com/api/users/${id}`, {
+    const res = await fetch(`${API_URL}/users/me`, {
       method: "DELETE",
       headers: {
         Authorization: "Bearer " + this.authService.token,

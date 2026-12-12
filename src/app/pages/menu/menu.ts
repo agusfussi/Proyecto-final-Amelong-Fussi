@@ -26,5 +26,6 @@ export class Menu {
       this.restaurantName.set(`${restaurant.restaurantName}`)
     }
     this.categoryService.getCategoriesByUserId(this.id())
+    this.usersService.registerVisit(this.id())
   }
 }

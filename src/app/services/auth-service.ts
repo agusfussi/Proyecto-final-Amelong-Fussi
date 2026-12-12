@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthType } from '../interfaces/auth-type';
+import { API_URL } from '../api-url';
 
 @Injectable({
   providedIn: 'root'
@@ -19,7 +20,7 @@ export class AuthService {
 
   ////////////////////////////////////////////
   async login(loginData: AuthType) {
-    const res = await fetch("https://w370351.ferozo.com/api/Authentication/login", {
+    const res = await fetch(`${API_URL}/users/login`, {
       method: "POST",
       headers: { "Content-type": "application/json" },
       body: JSON.stringify(loginData)
